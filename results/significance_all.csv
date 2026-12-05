@@ -1,0 +1,67 @@
+model A,model B,mean per-user AUC A-B,n users,wilcoxon p,pooled AUC A-B,bootstrap p (pooled AUC),pooled AUC diff 95% CI,wilcoxon p (Holm),bootstrap p (Holm)
+Always Like,Per-user majority,0.0,40,1.0,-0.2382891203407359,0.0,"[-0.296, -0.159]",1.0,0.0
+Always Like,Item popularity (survey like rate),-0.16364531822344325,40,0.0002112722209041482,-0.1167977250680241,0.0,"[-0.174, -0.064]",0.011008738642339002,0.0
+Always Like,Item avg rating (MovieLens),-0.14060212257980118,40,0.0016907247110530446,-0.11751486643499598,0.0,"[-0.186, -0.048]",0.08115478613054614,0.0
+Always Like,Logistic regression (genres + MovieLens stats + user prefs),-0.18164773024594455,40,9.698231409294508e-05,-0.2879507549733009,0.0,"[-0.337, -0.229]",0.005624974217390815,0.0
+Always Like,Random forest (same features),-0.19274855914588057,40,2.639073136379011e-05,-0.28896586164513605,0.0,"[-0.334, -0.236]",0.001689006807282567,0.0
+Always Like,User kNN (survey),-0.14749240417320775,40,0.00019658461861319645,-0.25351885287914,0.0,"[-0.306, -0.185]",0.011008738642339002,0.0
+Always Like,Item kNN (survey similarity),-0.15364487942612942,40,0.00020191963245876348,-0.23219308612579637,0.0,"[-0.289, -0.162]",0.011008738642339002,0.0
+Always Like,Item kNN (MovieLens-pretrained similarity),-0.18703786193964766,40,9.172243277278282e-05,-0.2635963546530624,0.0,"[-0.314, -0.201]",0.005503345966366969,0.0
+Always Like,Matrix factorization (survey only),-0.19349159744025818,40,5.7048251655880176e-05,-0.2794065354538353,0.0,"[-0.334, -0.212]",0.0035369916026645708,0.0
+Always Like,Matrix factorization (MovieLens-pretrained item factors),-0.17809646818128963,40,0.00021867963018736144,-0.27107552714286975,0.0,"[-0.320, -0.207]",0.011008738642339002,0.0
+Always Like,Hybrid: mean rank of LR + item kNN (ML) + MF (ML),-0.21746553669544744,40,1.4241140670483303e-05,-0.2945362483472377,0.0,"[-0.343, -0.235]",0.000939915284251898,0.0
+Per-user majority,Item popularity (survey like rate),-0.16364531822344325,40,0.0002112722209041482,0.1214913952727118,0.037,"[0.008, 0.199]",0.011008738642339002,1.0
+Per-user majority,Item avg rating (MovieLens),-0.14060212257980118,40,0.0016907247110530446,0.12077425390573993,0.04,"[0.011, 0.211]",0.08115478613054614,1.0
+Per-user majority,Logistic regression (genres + MovieLens stats + user prefs),-0.18164773024594455,40,9.698231409294508e-05,-0.04966163463256501,0.037,"[-0.111, -0.003]",0.005624974217390815,1.0
+Per-user majority,Random forest (same features),-0.19274855914588057,40,2.639073136379011e-05,-0.05067674130440014,0.015,"[-0.107, -0.010]",0.001689006807282567,0.48
+Per-user majority,User kNN (survey),-0.14749240417320775,40,0.00019658461861319645,-0.015229732538404095,0.479,"[-0.068, 0.028]",0.011008738642339002,1.0
+Per-user majority,Item kNN (survey similarity),-0.15364487942612942,40,0.00020191963245876348,0.0060960342149395386,0.84,"[-0.057, 0.057]",0.011008738642339002,1.0
+Per-user majority,Item kNN (MovieLens-pretrained similarity),-0.18703786193964766,40,9.172243277278282e-05,-0.02530723431232651,0.337,"[-0.088, 0.024]",0.005503345966366969,1.0
+Per-user majority,Matrix factorization (survey only),-0.19349159744025818,40,5.7048251655880176e-05,-0.04111741511309941,0.13,"[-0.107, 0.011]",0.0035369916026645708,1.0
+Per-user majority,Matrix factorization (MovieLens-pretrained item factors),-0.17809646818128963,40,0.00021867963018736144,-0.03278640680213385,0.193,"[-0.092, 0.013]",0.011008738642339002,1.0
+Per-user majority,Hybrid: mean rank of LR + item kNN (ML) + MF (ML),-0.21746553669544744,40,1.4241140670483303e-05,-0.05624712800650178,0.013,"[-0.116, -0.011]",0.000939915284251898,0.442
+Item popularity (survey like rate),Item avg rating (MovieLens),0.023043195643642034,40,0.5472776901669683,-0.000717141366971874,0.971,"[-0.063, 0.061]",1.0,1.0
+Item popularity (survey like rate),Logistic regression (genres + MovieLens stats + user prefs),-0.018002412022501326,40,0.419599489772297,-0.1711530299052768,0.0,"[-0.222, -0.105]",1.0,0.0
+Item popularity (survey like rate),Random forest (same features),-0.02910324092243736,40,0.25469707620729154,-0.17216813657711194,0.0,"[-0.224, -0.106]",1.0,0.0
+Item popularity (survey like rate),User kNN (survey),0.016152914050235466,40,0.981945869212786,-0.1367211278111159,0.002,"[-0.199, -0.049]",1.0,0.082
+Item popularity (survey like rate),Item kNN (survey similarity),0.010000438797313795,40,0.46985884193745564,-0.11539536105777226,0.008,"[-0.176, -0.034]",1.0,0.28800000000000003
+Item popularity (survey like rate),Item kNN (MovieLens-pretrained similarity),-0.023392543716204438,40,0.6374094083696589,-0.1467986295850383,0.002,"[-0.209, -0.068]",1.0,0.082
+Item popularity (survey like rate),Matrix factorization (survey only),-0.02984627921681495,40,0.1485472506450329,-0.1626088103858112,0.0,"[-0.214, -0.092]",1.0,0.0
+Item popularity (survey like rate),Matrix factorization (MovieLens-pretrained item factors),-0.014451149957846392,40,0.5444959675538346,-0.15427780207484565,0.0,"[-0.209, -0.081]",1.0,0.0
+Item popularity (survey like rate),Hybrid: mean rank of LR + item kNN (ML) + MF (ML),-0.0538202184720042,40,0.013291697673508594,-0.17773852327921358,0.0,"[-0.231, -0.110]",0.6114180929813954,0.0
+Item avg rating (MovieLens),Logistic regression (genres + MovieLens stats + user prefs),-0.04104560766614336,40,0.3789718930372149,-0.17043588853830494,0.0,"[-0.240, -0.093]",1.0,0.0
+Item avg rating (MovieLens),Random forest (same features),-0.0521464365660794,40,0.3391081102209158,-0.17145099521014007,0.0,"[-0.242, -0.094]",1.0,0.0
+Item avg rating (MovieLens),User kNN (survey),-0.006890281593406567,40,0.8995151304461615,-0.13600398644414402,0.003,"[-0.211, -0.051]",1.0,0.114
+Item avg rating (MovieLens),Item kNN (survey similarity),-0.013042756846328241,40,0.7115255318703854,-0.11467821969080039,0.01,"[-0.186, -0.030]",1.0,0.35000000000000003
+Item avg rating (MovieLens),Item kNN (MovieLens-pretrained similarity),-0.046435739359846476,40,0.4680472953712289,-0.14608148821806644,0.0,"[-0.218, -0.070]",1.0,0.0
+Item avg rating (MovieLens),Matrix factorization (survey only),-0.05288947486045699,40,0.04749308708837739,-0.16189166901883933,0.0,"[-0.217, -0.095]",1.0,0.0
+Item avg rating (MovieLens),Matrix factorization (MovieLens-pretrained item factors),-0.037494345601488434,40,0.26104426545782256,-0.15356066070787378,0.0,"[-0.216, -0.080]",1.0,0.0
+Item avg rating (MovieLens),Hybrid: mean rank of LR + item kNN (ML) + MF (ML),-0.07686341411564623,40,0.035272419581874874,-0.1770213819122417,0.0,"[-0.243, -0.106]",1.0,0.0
+Logistic regression (genres + MovieLens stats + user prefs),Random forest (same features),-0.011100828899936035,40,0.44627315176800586,-0.001015106671835131,0.87,"[-0.019, 0.013]",1.0,1.0
+Logistic regression (genres + MovieLens stats + user prefs),User kNN (survey),0.03415532607273679,40,0.5046940683137395,0.034431902094160916,0.094,"[-0.006, 0.078]",1.0,1.0
+Logistic regression (genres + MovieLens stats + user prefs),Item kNN (survey similarity),0.028002850819815118,40,0.24303547341118348,0.05575766884750455,0.002,"[0.016, 0.103]",1.0,0.082
+Logistic regression (genres + MovieLens stats + user prefs),Item kNN (MovieLens-pretrained similarity),-0.005390131693703113,40,0.8877618651835949,0.0243544003202385,0.223,"[-0.017, 0.061]",1.0,1.0
+Logistic regression (genres + MovieLens stats + user prefs),Matrix factorization (survey only),-0.011843867194313627,40,0.5444892198939993,0.008544219519465601,0.621,"[-0.023, 0.043]",1.0,1.0
+Logistic regression (genres + MovieLens stats + user prefs),Matrix factorization (MovieLens-pretrained item factors),0.003551262064654936,40,0.862264490922046,0.01687522783043116,0.144,"[-0.007, 0.041]",1.0,1.0
+Logistic regression (genres + MovieLens stats + user prefs),Hybrid: mean rank of LR + item kNN (ML) + MF (ML),-0.03581780644950287,40,0.04167655586670631,-0.006585493373936768,0.483,"[-0.028, 0.013]",1.0,1.0
+Random forest (same features),User kNN (survey),0.04525615497267284,40,0.2825830385142626,0.035447008765996046,0.066,"[-0.002, 0.080]",1.0,1.0
+Random forest (same features),Item kNN (survey similarity),0.039103679719751164,40,0.18182553010450275,0.05677277551933968,0.0,"[0.019, 0.102]",1.0,0.0
+Random forest (same features),Item kNN (MovieLens-pretrained similarity),0.005710697206232923,40,0.7662400379626741,0.02536950699207363,0.178,"[-0.014, 0.065]",1.0,1.0
+Random forest (same features),Matrix factorization (survey only),-0.0007430382943775903,40,0.8334468048014816,0.009559326191300732,0.608,"[-0.025, 0.048]",1.0,1.0
+Random forest (same features),Matrix factorization (MovieLens-pretrained item factors),0.01465209096459097,40,0.7342735764573556,0.017890334502266292,0.164,"[-0.006, 0.050]",1.0,1.0
+Random forest (same features),Hybrid: mean rank of LR + item kNN (ML) + MF (ML),-0.024716977549566834,40,0.07628861573611223,-0.005570386702101637,0.626,"[-0.029, 0.022]",1.0,1.0
+User kNN (survey),Item kNN (survey similarity),-0.006152475252921674,40,0.7237144963687052,0.021325766753343633,0.12,"[-0.006, 0.047]",1.0,1.0
+User kNN (survey),Item kNN (MovieLens-pretrained similarity),-0.039545457766439904,40,0.29977653955771355,-0.010077501773922415,0.691,"[-0.063, 0.035]",1.0,1.0
+User kNN (survey),Matrix factorization (survey only),-0.045999193267050424,40,0.14399253640400295,-0.025887682574695314,0.119,"[-0.063, 0.006]",1.0,1.0
+User kNN (survey),Matrix factorization (MovieLens-pretrained item factors),-0.030604064008081865,40,0.5186995762757332,-0.017556674263729755,0.35,"[-0.057, 0.019]",1.0,1.0
+User kNN (survey),Hybrid: mean rank of LR + item kNN (ML) + MF (ML),-0.06997313252223966,40,0.14131468477190767,-0.041017395468097684,0.029,"[-0.084, -0.004]",1.0,0.899
+Item kNN (survey similarity),Item kNN (MovieLens-pretrained similarity),-0.03339298251351823,40,0.41255816785850585,-0.03140326852726605,0.186,"[-0.085, 0.014]",1.0,1.0
+Item kNN (survey similarity),Matrix factorization (survey only),-0.03984671801412874,40,0.06419212043823669,-0.04721344932803895,0.004,"[-0.083, -0.014]",1.0,0.148
+Item kNN (survey similarity),Matrix factorization (MovieLens-pretrained item factors),-0.024451588755160188,40,0.18692551002548974,-0.03888244101707339,0.041,"[-0.081, -0.003]",1.0,1.0
+Item kNN (survey similarity),Hybrid: mean rank of LR + item kNN (ML) + MF (ML),-0.06382065726931799,40,0.017303768913814774,-0.06234316222144132,0.0,"[-0.109, -0.026]",0.7786696011216648,0.0
+Item kNN (MovieLens-pretrained similarity),Matrix factorization (survey only),-0.006453735500610512,40,0.6351566018926085,-0.0158101808007729,0.473,"[-0.056, 0.028]",1.0,1.0
+Item kNN (MovieLens-pretrained similarity),Matrix factorization (MovieLens-pretrained item factors),0.008941393758358049,40,0.8732535858345987,-0.00747917248980734,0.68,"[-0.039, 0.031]",1.0,1.0
+Item kNN (MovieLens-pretrained similarity),Hybrid: mean rank of LR + item kNN (ML) + MF (ML),-0.03042767475579976,40,0.16286517752772967,-0.03093989369417527,0.013,"[-0.053, -0.007]",1.0,0.442
+Matrix factorization (survey only),Matrix factorization (MovieLens-pretrained item factors),0.015395129258968562,40,0.528297142584726,0.00833100831096556,0.452,"[-0.015, 0.031]",1.0,1.0
+Matrix factorization (survey only),Hybrid: mean rank of LR + item kNN (ML) + MF (ML),-0.023973939255189244,40,0.16078057320106864,-0.01512971289340237,0.258,"[-0.044, 0.011]",1.0,1.0
+Matrix factorization (MovieLens-pretrained item factors),Hybrid: mean rank of LR + item kNN (ML) + MF (ML),-0.0393690685141578,40,0.02137421800115155,-0.02346072120436793,0.0,"[-0.040, -0.010]",0.9404655920506683,0.0

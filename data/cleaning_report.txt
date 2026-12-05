@@ -1,0 +1,8 @@
+raw responses: 50 people x 63 movies
+dropped respondents (Like on every movie): ['r16']
+dropped movies: ['The Big Lebowski (1998)', 'Palm Springs (2020)', 'Snatch (2000)']
+clean matrix: 49 users x 60 movies
+labels: 1505 (1359 Like, 146 Dislike, 9.7% Dislike); fill = 51.2%
+labels per user: min 13, median 30, max 51
+users with 30+ labels: 25
+users with 0 dislikes: 8
