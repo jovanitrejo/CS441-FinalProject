@@ -1,0 +1,6 @@
+# raw survey export with names and timestamps: never commit
+private/
+# MovieLens ratings can't be redistributed (GroupLens license); rebuild with 00_filter_movielens.sh
+data/ml32m_survey_ratings.csv
+__pycache__/
+.DS_Store
