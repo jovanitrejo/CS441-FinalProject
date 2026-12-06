@@ -38,7 +38,9 @@ long["i"] = pd.Index(ml["movie_ids"]).get_indexer(long.movieId)
 genre_list = sorted({g for gs in movies.genres for g in gs.split("|") if g != "IMAX"})
 G = np.array([[g in gs.split("|") for g in genre_list] for gs in movies.genres], float)
 year = (movies.year.values - 2000) / 10.0
-ctx = Context(len(users), len(ml["movie_ids"]), ml, G, year)
+tv = np.load(D / "ml_item_vectors.npz")
+assert (tv["movie_ids"] == ml["movie_ids"]).all()
+ctx = Context(len(users), len(ml["movie_ids"]), ml, G, year, S=tv["S"], V=tv["V"])
 n_lab = long.groupby("u").size().reindex(range(len(users))).values
 big = n_lab >= 30
 print(f"{len(users)} users, {ctx.n_items} movies, {len(long)} labels; {big.sum()} users with 30+ labels")
