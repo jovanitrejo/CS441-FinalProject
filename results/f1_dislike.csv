@@ -5,3 +5,5 @@ Movie popularity,0.23517529894339506
 Logistic regression,0.32681648231806093
 Random forest,0.3248579820827968
 Matrix factorization (collaborative filtering),0.2998305911486038
+Logistic regression + movie similarity,0.3547792561242556
+Random forest + movie similarity,0.33416188696187266
