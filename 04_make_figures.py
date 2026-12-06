@@ -8,14 +8,14 @@ import matplotlib.pyplot as plt
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "results"
 s = pd.read_csv(OUT / "summary.csv")
-BASELINES = {"Always Like", "Per-user majority", "Item popularity (survey like rate)", "Item avg rating (MovieLens)"}
+BASELINES = {"Always Like", "Per-user majority", "Movie popularity"}
 BLUE, GRAY, INK, INK2 = "#257de0", "#9c9c9c", "#191919", "#666666"
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2,
                      "ytick.color": INK, "axes.spines.top": False, "axes.spines.right": False})
 
 for grp, tag in (("all", "all"), ("30+ labels", "30plus")):
     d = s[s.group == grp].iloc[::-1]
-    fig, axes = plt.subplots(1, 2, figsize=(11, 5.2), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.6), sharey=True)
     for ax, (col, lo, hi, title) in zip(axes, [
             ("AUC (pooled)", "AUC (pooled) lo", "AUC (pooled) hi", "Pooled AUC (all test ratings)"),
             ("Per-user AUC (mean)", "Per-user AUC lo", "Per-user AUC hi", "Mean within-user AUC (ranks one person's movies)")]):
@@ -26,11 +26,11 @@ for grp, tag in (("all", "all"), ("30+ labels", "30plus")):
         for yy, v in zip(y, d[col]): ax.text(v, yy + 0.28, f"{v:.3f}", ha="center", fontsize=7, color=INK2)
         ax.axvline(0.5, color=INK2, lw=0.8, ls=":")
         ax.set_title(title, fontsize=9, color=INK, loc="left"); ax.grid(axis="x", color="#e6e6e6", lw=0.6)
-        ax.set_xlim(0.35, 0.95)
+        ax.set_xlim(0.35, 0.95); ax.set_ylim(-0.6, len(d) - 0.1)
     axes[0].set_yticks(range(len(d))); axes[0].set_yticklabels(d.model)
     n = d.n_users.iloc[0]
-    fig.suptitle(f"Model comparison, {grp} users (n={n}); dots = mean over 20 per-user 80/20 splits, "
-                 f"bars = 95% bootstrap CI over users. Gray = simple baselines.", fontsize=9, color=INK, x=0.01, ha="left")
+    fig.suptitle(f"{grp.capitalize()} users (n={n}): mean over 20 per-user 80/20 splits, bars = 95% bootstrap CI. Gray = baselines.",
+                 fontsize=9, color=INK, x=0.01, ha="left")
     fig.tight_layout(); fig.savefig(OUT / f"auc_comparison_{tag}.png", dpi=200); plt.close(fig)
 
 cols = ["AUC (pooled)", "Per-user AUC (mean)", "Recall Like", "Recall Dislike", "Balanced acc", "Accuracy", "Precision@3"]
