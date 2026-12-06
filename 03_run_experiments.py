@@ -70,16 +70,6 @@ def best_threshold(y, s):
     return bt
 
 
-def pct_rank(s):
-    return (rankdata(s) - 0.5) / len(s)
-
-
-HYBRID = ["Logistic regression (genres + MovieLens stats + user prefs)",
-          "Item kNN (MovieLens-pretrained similarity)",
-          "Matrix factorization (MovieLens-pretrained item factors)"]
-HYBRID_NAME = "Hybrid: mean rank of LR + item kNN (ML) + MF (ML)"
-
-
 def tune_and_fit(M, tr, inner):
     """Pick hyperparameters by inner-validation pooled AUC (avg of 2 inner splits), then a threshold."""
     best = None
@@ -124,23 +114,11 @@ for sp in range(args.splits):
     tr, te = long[~te_mask].reset_index(drop=True), long[te_mask].reset_index(drop=True)
     P = te[["user", "u", "movieId", "label"]].copy(); P["split"] = sp
     inner = [per_user_split(tr, np.random.default_rng(rng.integers(1 << 31))) for _ in range(2)]
-    yv = tr.label.values[inner[0]]
-    val_scores, test_scores = {}, {}
-    for M in ALL_MODELS + ["hybrid"]:
-        if M == "hybrid":
-            # rank-average of three tuned components; threshold = predicted-Dislike fraction that
-            # maximises balanced accuracy on the inner validation split (no test labels used)
-            name = HYBRID_NAME
-            sv = np.mean([pct_rank(val_scores[n]) for n in HYBRID], 0)
-            s = np.mean([pct_rank(test_scores[n]) for n in HYBRID], 0)
-            q = (sv < best_threshold(yv, sv)).mean()
-            pred = (pct_rank(s) >= q).astype(int); hp = {}
-        else:
-            name = M.name
-            m, hp, thr, sv = tune_and_fit(M, tr, inner)
-            s = m.predict(te.u.values, te.i.values)
-            pred = (s >= thr).astype(int)
-            val_scores[name], test_scores[name] = sv, s
+    for M in ALL_MODELS:
+        name = M.name
+        m, hp, thr, sv = tune_and_fit(M, tr, inner)
+        s = m.predict(te.u.values, te.i.values)
+        pred = (s >= thr).astype(int)
         P[name] = s; P[name + " | pred"] = pred
         hps.append({"split": sp, "model": name, **{k: v for k, v in hp.items()}})
         for grp, gm in (("all", np.ones(len(te), bool)), ("30+ labels", big[te.u.values])):
@@ -149,7 +127,7 @@ for sp in range(args.splits):
     preds.append(P)
     print(f"split {sp+1}/{args.splits} done ({time.time()-t0:.0f}s)", flush=True)
 
-names = [M.name for M in ALL_MODELS] + [HYBRID_NAME]
+names = [M.name for M in ALL_MODELS]
 res = pd.DataFrame(rows); res.to_csv(OUT / "metrics_by_split.csv", index=False)
 pred_df = pd.concat(preds, ignore_index=True); pred_df.to_csv(OUT / "predictions.csv", index=False)
 pd.DataFrame(hps).to_csv(OUT / "chosen_hyperparams.csv", index=False)
