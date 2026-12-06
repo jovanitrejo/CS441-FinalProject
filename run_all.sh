@@ -7,3 +7,4 @@ python3 01_clean_survey.py
 python3 02_movielens_stats.py
 python3 03_run_experiments.py --splits 20 --boot 2000
 python3 04_make_figures.py
+python3 05_f1_dislike.py

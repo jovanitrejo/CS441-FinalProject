@@ -1,0 +1,7 @@
+model,F1 Dislike (mean over splits)
+Always Like,0.0
+Per-user majority,0.29910273292612416
+Movie popularity,0.23517529894339506
+Logistic regression,0.32681648231806093
+Random forest,0.3248579820827968
+Matrix factorization (collaborative filtering),0.2998305911486038
