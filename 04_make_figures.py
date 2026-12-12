@@ -15,7 +15,7 @@ plt.rcParams.update({"font.size": 9, "axes.edgecolor": INK2, "axes.labelcolor": 
 
 for grp, tag in (("all", "all"), ("30+ labels", "30plus")):
     d = s[s.group == grp].iloc[::-1]
-    fig, axes = plt.subplots(1, 2, figsize=(10, 3.6), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 0.45 * len(d) + 1.2), sharey=True)
     for ax, (col, lo, hi, title) in zip(axes, [
             ("AUC (pooled)", "AUC (pooled) lo", "AUC (pooled) hi", "Pooled AUC (all test ratings)"),
             ("Per-user AUC (mean)", "Per-user AUC lo", "Per-user AUC hi", "Mean within-user AUC (ranks one person's movies)")]):

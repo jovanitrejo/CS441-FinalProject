@@ -14,12 +14,15 @@ def sigmoid(x):
 
 
 class Context:
-    """Static side information shared by all models: genres, year, MovieLens rating stats (no survey labels)."""
-    def __init__(self, n_users, n_items, ml, genres, year):
+    """Static side information shared by all models: genres, year, MovieLens rating stats and
+    MovieLens movie-to-movie taste similarity (no survey labels)."""
+    def __init__(self, n_users, n_items, ml, genres, year, S=None, V=None):
         self.n_users, self.n_items = n_users, n_items
         self.ml = ml                      # dict from ml_item_features.npz
         self.genres = genres              # items x G binary matrix
         self.year = year
+        self.S = S                        # items x items MovieLens movie similarity (ml_item_vectors.npz)
+        self.V = V                        # items x K MovieLens taste vectors
 
 
 # ---------------------------------------------------------------- simple baselines
@@ -51,7 +54,27 @@ class ItemPopularity:
 
 
 # ---------------------------------------------------------------- feature-based classifiers
-def make_features(ctx, u_tr, i_tr, y_tr, u, i, loo, a=2.0):
+def similarity_features(ctx, u_tr, i_tr, y_tr, u, i):
+    """How similar movie i is (in MovieLens taste space) to the movies this person liked and disliked
+    in their TRAINING answers. Movie i itself is always left out (zero diagonal, count minus own), so a
+    training row never sees its own label, and a test movie is never in its user's training answers."""
+    nU, nI = ctx.n_users, ctx.n_items
+    L = np.zeros((nU, nI)); Dk = np.zeros((nU, nI))
+    L[u_tr[y_tr == 1], i_tr[y_tr == 1]] = 1; Dk[u_tr[y_tr == 0], i_tr[y_tr == 0]] = 1
+    S0 = ctx.S.copy(); np.fill_diagonal(S0, 0.0)
+    Lr, Dr, Si = L[u], Dk[u], S0[i]
+    own_l, own_d = L[u, i], Dk[u, i]
+    n_l = Lr.sum(1) - own_l; n_d = Dr.sum(1) - own_d
+    sim_like = (Lr * Si).sum(1) / (n_l + 1)                         # +1: mild shrink toward 0
+    sim_dislike = (Dr * Si).sum(1) / (n_d + 1)
+    Sm = np.where(np.eye(nI, dtype=bool), -np.inf, ctx.S)[i]
+    max_dislike = np.where(Dr > 0, Sm, -np.inf).max(1); max_dislike[~np.isfinite(max_dislike)] = 0.0
+    max_like = np.where(Lr > 0, Sm, -np.inf).max(1); max_like[~np.isfinite(max_like)] = 0.0
+    return np.column_stack([sim_like, sim_dislike, sim_like - sim_dislike, max_like, max_dislike,
+                            (n_d > 0).astype(float), ctx.V[i, :3]])
+
+
+def make_features(ctx, u_tr, i_tr, y_tr, u, i, loo, a=2.0, similarity=False):
     """Content + user-preference features. When loo=True (rows are the training rows themselves),
     each row's own label is removed from the user/item/genre statistics (leave-one-out)."""
     nU, nI, G = ctx.n_users, ctx.n_items, ctx.genres
@@ -73,17 +96,20 @@ def make_features(ctx, u_tr, i_tr, y_tr, u, i, loo, a=2.0):
     exposure = (gc * gi).sum(1) / np.maximum(gi.sum(1), 1)
     X = np.column_stack([user_rate, item_rate, affinity, min_aff, np.log1p(exposure),
                          ctx.ml["mean"][i], ctx.ml["std"][i], ctx.ml["log_count"][i], ctx.year[i], gi])
+    if similarity:
+        X = np.column_stack([X, similarity_features(ctx, u_tr, i_tr, y_tr, u, i)])
     return X
 
 
 class FeatureModel:
+    similarity = False
     def __init__(self, ctx, **kw): self.ctx, self.kw = ctx, kw
     def fit(self, u, i, y):
         self.tr = (u, i, y)
-        X = make_features(self.ctx, u, i, y, u, i, loo=True)
+        X = make_features(self.ctx, u, i, y, u, i, loo=True, similarity=self.similarity)
         self.clf = self.build(); self.clf.fit(X, y); return self
     def predict(self, u, i):
-        X = make_features(self.ctx, *self.tr, u, i, loo=False)
+        X = make_features(self.ctx, *self.tr, u, i, loo=False, similarity=self.similarity)
         return self.clf.predict_proba(X)[:, 1]
 
 
@@ -134,4 +160,15 @@ class MatrixFactorization:
         return sigmoid(th["mu"][0] + th["bu"][u] + th["bi"][i] + (th["P"][u] * th["Q"][i]).sum(1))
 
 
-ALL_MODELS = [AlwaysLike, UserMajority, ItemPopularity, LogReg, RandomForest, MatrixFactorization]
+class LogRegSimilarity(LogReg):
+    """Logistic regression + movie similarity-similarity features."""
+    name, similarity = "Logistic regression + movie similarity", True
+
+
+class RandomForestSimilarity(RandomForest):
+    """Random forest + movie similarity-similarity features."""
+    name, similarity = "Random forest + movie similarity", True
+
+
+ALL_MODELS = [AlwaysLike, UserMajority, ItemPopularity, LogReg, RandomForest, MatrixFactorization,
+              LogRegSimilarity, RandomForestSimilarity]
