@@ -55,7 +55,7 @@ bash run_all.sh /path/to/ml-32m      # or run the steps below one by one
 
 ## Models
 
-The proposal used logistic regression as the simple baseline and random forest as the proposed approach. Following the reviewer's feedback, we added three simpler reference baselines and one collaborative filtering model. Finally, we gave logistic regression and random forest extra features from MovieLens movie-to-movie taste similarity, and kept the versions without them so the effect of the new features can be tested directly.
+The proposal used logistic regression as the simple baseline and random forest as the proposed approach. Following the reviewer's feedback, we added three simpler reference baselines, and our TA suggested adding one collaborative filtering model after an office hour review session. Finally, we gave logistic regression and random forest extra features from MovieLens movie-to-movie taste similarity, and kept the versions without them so the effect of the new features can be tested directly.
 
 | Model | Role | Idea |
 |---|---|---|
@@ -64,7 +64,7 @@ The proposal used logistic regression as the simple baseline and random forest a
 | Movie popularity | Baseline | That movie's like rate among all survey training answers |
 | Logistic regression | Simple baseline (from proposal) | Features: the movie's genres and year, its MovieLens average rating, spread and count, the person's like rate, the movie's survey like rate, and the person's like rate for the movie's genres. Class-balanced, L2. |
 | Random forest | Proposed approach (from proposal) | Same features |
-| Matrix factorization | Collaborative filtering (added after reviewer feedback) | Learns a small taste vector for each person and a matching vector for each movie from the survey answers alone: p(like) = σ(μ + b_person + b_movie + taste·movie). Needs no genres or MovieLens. |
+| Matrix factorization | Collaborative filtering (suggested by our TA) | Learns a small taste vector for each person and a matching vector for each movie from the survey answers alone: p(like) = σ(μ + b_person + b_movie + taste·movie). Needs no genres or MovieLens. |
 | Logistic regression + movie similarity | Proposed approach, improved | Same features as logistic regression, plus: how similar this movie is to the movies this person liked, and to the ones they disliked (average and closest match), and the first 3 numbers of the movie's taste vector. |
 | Random forest + movie similarity | Proposed approach, improved | Same as above, for random forest |
 
@@ -107,7 +107,7 @@ All p-values below are Holm-corrected over the 28 model pairs. "The five learned
 2. **On pooled AUC, all five beat movie popularity** by about 0.16-0.19 (bootstrap p < 0.001).
 3. **At ranking one person's movies, all five beat per-user majority** (Wilcoxon p ≤ 0.002). Per-user majority can't rank a person's movies at all (within-user AUC 0.5). It still gets a decent pooled AUC (0.74) because it knows who dislikes a lot. That is why both AUCs are reported.
 4. **The movie similarity features help on every metric, but not significantly.** Adding them raises within-user AUC by about 0.03 (random forest 0.693 to 0.720, logistic regression 0.682 to 0.710), pooled AUC by about 0.01, balanced accuracy, Dislike F1 and P@3. The gain shows up for both models and in the 30+ subgroup. But with 40 people who have a within-user AUC, it does not survive correction: random forest vs random forest + similarity has Wilcoxon p = 0.048 before correction and 0.66 after; for logistic regression it is 0.095 before correction.
-5. **The learned models are statistically tied with each other.** No pair among the five is significant (all corrected p = 1.0). Random forest + movie similarity is highest on the metrics that match the app (within-user AUC, P@3, balanced accuracy), so it is our final choice, but the data can't separate it from the other four.
+5. **The learned models are statistically tied with each other.** No pair among the five is significant (all corrected p ≥ 0.54). Random forest + movie similarity is highest on the metrics that match the app (within-user AUC, P@3, balanced accuracy), so it is our final choice, but the data can't separate it from the other four.
 6. **Movie popularity is a strong ranker within a person.** Its within-user AUC (0.66) is not significantly below any learned model (0.67-0.72; closest: random forest + similarity, p = 0.034 before correction, 0.54 after). Most people agree on which of these movies are good, so personal taste adds only a little on top of popularity at this sample size.
 7. **Accuracy is misleading here.** With 90% Likes, Always Like scores 90.5% accuracy but finds no Dislikes. The proposal's "70% accuracy" target should be replaced by AUC and balanced accuracy / Dislike recall. The learned models reach about 0.69-0.72 balanced accuracy, versus 0.50 for Always Like.
 8. **Dislike F1 is low for every model (0.30-0.36)** even though Dislike recall is about 0.63-0.72. With only about 1 Dislike per 10 labels, catching most Dislikes means flagging some Likes too, so Dislike precision stays around 0.2-0.25. F1 is reported for completeness and not used for model choice.
@@ -133,7 +133,7 @@ Our TA, Yuqun Wu, pointed out that a movie almost everyone likes (Avengers: Infi
 * **Hits do get disliked less:** 6.7% Dislike for the high-rated group vs 14.2% for the low-rated group.
 * **Popularity can't rank hits against each other.** Within the high-rated group it scores 0.50, because those movies are all about equally liked.
 * **On hits, the models mostly know *who* is picky.** In the high-rated group, the models are close to per-user majority (differences -0.003 to +0.032). Disliking a hit mostly says something about the person, not the movie.
-* **On lower-rated movies, the models add something beyond pickiness:** +0.05 to +0.07 AUC over per-user majority. For the two "+ movie similarity" models the 95% bootstrap CI excludes 0 (p = 0.036 and 0.025 before correction), but not after Holm correction over the 42 tests in this analysis (0.72 and 0.58). This fits the TA's point, but it is a trend, not a proven result. Each group has only about 75-125 test labels per split.
+* **On lower-rated movies, the models add something beyond pickiness:** +0.05 to +0.07 AUC over per-user majority. For the two "+ movie similarity" models the 95% bootstrap CI excludes 0 (p = 0.036 and 0.025 before correction), but not after Holm correction over the 36 tests in this analysis (0.72 and 0.58). This fits the TA's point, but it is a trend, not a proven result. Each group has only about 75-125 test labels per split.
 * Adding the movie similarity features raises AUC by 0.00-0.02 in every group, none significant.
 * Against movie popularity, the models are significantly better in the mid-rated group (logistic regression, random forest and both similarity models, Holm p < 0.001) and, for matrix factorization, in the high-rated group (Holm p = 0.03) (`results/by_movie_rating_diffs.csv`).
 
