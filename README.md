@@ -21,6 +21,8 @@ bash run_all.sh /path/to/ml-32m      # or run the steps below one by one
 
 `models.py` holds the eight models.
 
+**Demo (shown in the video):** `python recommend.py` lists the 60 survey movies, asks which ones you liked and disliked, refits random forest + movie similarity on the survey answers plus yours, and prints your top 5 unrated movies. It needs only the files already in `data/`.
+
 ## Data
 
 * **Survey (evaluation data, collected by us):** 50 volunteers answered Like / Dislike / Haven't seen for 63 movies.
